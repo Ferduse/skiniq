@@ -79,7 +79,7 @@ def search_ingredients(query):
     # Search in ChormaDB
     results = collection.query(
         query_embeddings=[vector],
-        n_results=4
+        n_results=6
     )
     return results 
     
@@ -90,7 +90,13 @@ def analyze_with_rag(query):
     response = client.chat.completions.create(
         model="gpt-4o-mini",
         messages=[
-            {"role": "system", "content": f"You are a skincare expert. Answer using only this ingredient data: {context}. If the data doesn't answer part of the question, say so instead of guessing. Always include every caution in the data, especially about pregnancy. If the data is marked VERIFIED, include its source links. If it is marked AI-GENERATED, say it has not been verified."},
+            {"role": "system", "content": f"""You are a skincare expert. Answer using only this ingredient data: {context}
+            If the data doesn't answer part of the question, say so instead of guessing.
+            Always include every caution in the data, especially about pregnancy.
+            Write (Verified) or (Not verified) right after every ingredient name, based on its label in the data.
+            If an ingredient is VERIFIED, include its source links.
+            If any ingredient is AI-GENERATED, end with: Some of this information is AI-generated and has not been verified.
+            Never say an ingredient is safe just because no conflicts or cautions are listed."""},            
             {"role": "user", "content": query}
         ]
     )
