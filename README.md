@@ -11,17 +11,17 @@ An AI-powered skincare app that analyzes ingredients and builds personalized rou
 
 ## What it does
 
-SkinIQ helps anyone understand what's in their skincare products and whether those products are safe to use together. Paste in an ingredient list and get a full breakdown of what each ingredient does and how safe it is. Tell SkinIQ your skin type and the products you own and it will build you a safe AM/PM routine, flagging dangerous combinations like retinoids and AHAs.
+SkinIQ helps anyone understand what's in their skincare products and whether those products are safe to use together. Paste in an ingredient list and get a full breakdown of what each ingredient does and how safe it is. Tell SkinIQ your skin type and the products you own, and it will build you a safe AM/PM routine, flagging dangerous combinations like retinoids and AHAs.
 
 ## Features
 
-- **Product Analyzer** — paste any ingredient list and get safety scores, functions, and conflict warnings powered by a RAG pipeline over 103 curated ingredients
+- **Product Analyzer** — paste any ingredient list and get safety scores, functions, and conflict warnings powered by a RAG pipeline over 70+ ingredients, including 10 verified with sources
 - **Routine Builder** — input your skin type, concerns, and products to get a personalized AM/PM routine with conflict detection
 
 ## Tech Stack
 
 - **Backend** — Python, FastAPI, OpenAI API (GPT-4o-mini), ChromaDB, SQLModel
-- **Database** — PostgreSQL on Supabase (103 ingredients)
+- **Database** — PostgreSQL on Supabase (70+ ingredients)
 - **Frontend** — Next.js 14, Tailwind CSS
 - **Deployment** — Docker, Railway (backend), Vercel (frontend)
 
