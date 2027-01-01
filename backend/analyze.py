@@ -1,3 +1,4 @@
+# My first test of the OpenAI API. Not used by the app (see rag.py).
 from openai import OpenAI
 import os
 from dotenv import load_dotenv
