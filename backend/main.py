@@ -1,11 +1,26 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 from fastapi import APIRouter
-from rag import analyze_with_rag
+from rag import analyze_with_rag, embed_ingredients, collection
 from fastapi.middleware.cors import CORSMiddleware
 from routine import build_routine, RoutineRequest
+from contextlib import asynccontextmanager 
 
-app = FastAPI()
+# Runs once when the server starts, before it takes any requests.
+# ChromaDB only keeps data in memory, so it's empty after every restart.
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    try:
+        # If ChromaDB is empty, load the ingredients from Supabase
+        if collection.count() == 0:
+            embed_ingredients()
+        print("Ingredients loaded:", collection.count())
+    except Exception as e:
+        # If loading fails, log it and keep the site running
+        print("Could not load ingredients:", e)
+    yield  # The server starts taking requests here
+
+app = FastAPI(lifespan=lifespan)
 router = APIRouter()
 
 app.add_middleware(

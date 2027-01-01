@@ -12,8 +12,7 @@ client = OpenAI(api_key=os.getenv("OPENAI_API_KEY")) # connection to OpenAI, gra
 def generate_ingredients(model="gpt-4o-mini"):
     messages=[
         {"role": "system", "content": "You are a skincare expert."},
-        {"role": "user", "content": "Generate 50 unique skincare ingredients. Include a variety of actives, emollients, preservatives, and botanical extracts. Return as a JSON array with these exact fields: name, inci_name, function, safety_score (number 1-10), skin_types, conflicts, notes. Return ONLY the JSON array, no other text."}
-    ]
+        {"role": "user", "content": "Generate 50 unique skincare ingredients. Include a variety of actives, emollients, preservatives, and botanical extracts. Return as a JSON array with these exact fields: name, inci_name, function, safety_score, skin_types, conflicts, notes. safety_score is a whole number from 1 to 10, where 1 is safest and 10 needs the most caution. All other fields must be plain text, not lists. If there are no conflicts, write None. Return ONLY the JSON array, no other text."}    ]
     response = client.chat.completions.create(
         model=model,
         messages=messages
